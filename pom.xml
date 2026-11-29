@@ -23,7 +23,7 @@
         <dependency>
             <groupId>guiced.net</groupId>
             <artifactId>mail-client</artifactId>
-            <version>${guicedee.version}</version>
+            <version>${guiced.version}</version>
         </dependency>
         <!-- Promote the Vert.x mail client to compile scope (it is otherwise pulled in as test only). -->
         <dependency>
