@@ -25,7 +25,7 @@ module com.guicedee.activitymaster.mail {
 	requires com.guicedee.activitymaster.fsdm;
 	requires com.guicedee.activitymaster.fsdm.client;
 
-	// GuicedEE runtime.
+	// Guiced runtime.
 	requires com.guicedee.client;
 	requires com.google.guice;
 

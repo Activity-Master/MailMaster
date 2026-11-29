@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Ensures the Mail Master module's classes are scanned by the GuicedEE classpath scanner so that
+ * Ensures the Mail Master module's classes are scanned by the Guiced classpath scanner so that
  * its {@code ISystemUpdate} installer and other SPI implementations are discovered.
  */
 public class MailMasterModuleInclusion implements IGuiceScanModuleInclusions<MailMasterModuleInclusion>
