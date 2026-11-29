@@ -21,41 +21,44 @@ import com.guicedee.client.services.lifecycle.IGuiceModule;
  * {@code @Inject IMailTransportService<?>} fail at injector boot with a missing-implementation
  * error, which is a confusing failure for something that is in fact bound.
  */
-public class MailMasterBinder
-		extends PrivateModule
-		implements IGuiceModule<MailMasterBinder>
-{
-	@Override
-	protected void configure()
-	{
-		bindService(IMailSystem.class, new TypeLiteral<IMailSystem<?>>() {},
-				new TypeLiteral<IMailSystem<MailSystem>>() {}, MailSystem.class);
+public class MailMasterBinder extends PrivateModule implements IGuiceModule<MailMasterBinder> {
+    @Override
+    protected void configure() {
+        bindService(
+                IMailSystem.class,
+                new TypeLiteral<IMailSystem<?>>() {},
+                new TypeLiteral<IMailSystem<MailSystem>>() {},
+                MailSystem.class);
 
-		bindService(IMailTransportService.class, new TypeLiteral<IMailTransportService<?>>() {},
-				new TypeLiteral<IMailTransportService<MailTransportService>>() {}, MailTransportService.class);
+        bindService(
+                IMailTransportService.class,
+                new TypeLiteral<IMailTransportService<?>>() {},
+                new TypeLiteral<IMailTransportService<MailTransportService>>() {},
+                MailTransportService.class);
 
-		bindService(IMailFsdmService.class, new TypeLiteral<IMailFsdmService<?>>() {},
-				new TypeLiteral<IMailFsdmService<MailFsdmService>>() {}, MailFsdmService.class);
-	}
+        bindService(
+                IMailFsdmService.class,
+                new TypeLiteral<IMailFsdmService<?>>() {},
+                new TypeLiteral<IMailFsdmService<MailFsdmService>>() {},
+                MailFsdmService.class);
+    }
 
-	/**
-	 * Binds one CRTP service under its concrete, wildcard and raw keys, all sharing a single
-	 * singleton, and exposes all three from this private module.
-	 */
-	@SuppressWarnings({"unchecked", "rawtypes"})
-	private <I, C extends I> void bindService(Class<I> rawType, TypeLiteral<?> wildcard, TypeLiteral<?> concrete,
-	                                          Class<C> implementation)
-	{
-		Key wildcardKey = Key.get(wildcard);
-		Key concreteKey = Key.get(concrete);
+    /**
+     * Binds one CRTP service under its concrete, wildcard and raw keys, all sharing a single
+     * singleton, and exposes all three from this private module.
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private <I, C extends I> void bindService(
+            Class<I> rawType, TypeLiteral<?> wildcard, TypeLiteral<?> concrete, Class<C> implementation) {
+        Key wildcardKey = Key.get(wildcard);
+        Key concreteKey = Key.get(concrete);
 
-		bind(concreteKey).to(implementation)
-		                 .in(Singleton.class);
-		bind(wildcardKey).to(concreteKey);
-		bind(rawType).to(wildcardKey);
+        bind(concreteKey).to(implementation).in(Singleton.class);
+        bind(wildcardKey).to(concreteKey);
+        bind(rawType).to(wildcardKey);
 
-		expose(concreteKey);
-		expose(wildcardKey);
-		expose(rawType);
-	}
+        expose(concreteKey);
+        expose(wildcardKey);
+        expose(rawType);
+    }
 }

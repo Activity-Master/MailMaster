@@ -7,6 +7,7 @@ import io.smallrye.mutiny.Uni;
 @ImplementedBy(MailIdentityProvider.Deny.class)
 public interface MailIdentityProvider {
     Uni<MailIdentity> current();
+
     final class Deny implements MailIdentityProvider {
         public Uni<MailIdentity> current() {
             return Uni.createFrom().failure(new SecurityException("Authenticated mail identity required"));

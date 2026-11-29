@@ -14,16 +14,13 @@ import io.smallrye.mutiny.Uni;
  *
  * @param <J> the concrete service type
  */
-public interface IMailTransportService<J extends IMailTransportService<J>>
-{
-	/**
-	 * Sends a message through the supplied server, returning the assigned message id.
-	 *
-	 * @param server  the transport (SMTP) server to send through
-	 * @param message the message to send
-	 * @return a Uni emitting the server-assigned message id on success
-	 */
-	Uni<String> send(MailServer<?> server, MailMessage message);
+public interface IMailTransportService<J extends IMailTransportService<J>> {
+    /**
+     * Sends a message through the supplied server, returning the assigned message id.
+     *
+     * @param server  the transport (SMTP) server to send through
+     * @param message the message to send
+     * @return a Uni emitting the server-assigned message id on success
+     */
+    Uni<String> send(MailServer<?> server, MailMessage message);
 }
-
-

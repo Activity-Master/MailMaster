@@ -14,32 +14,24 @@ import static com.guicedee.activitymaster.mail.services.IMailFsdmService.MailSys
  * every enterprise; the taxonomy itself is installed by the {@code MailMasterInstall} system update.
  */
 @Singleton
-public class MailSystem
-		extends MasterDefaultPlugin<MailSystem>
-		implements IMailSystem<MailSystem>
-{
-	@Override
-	public Uni<Void> createDefaults(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise)
-	{
-		return Uni.createFrom().voidItem();
-	}
+public class MailSystem extends MasterDefaultPlugin<MailSystem> implements IMailSystem<MailSystem> {
+    @Override
+    public Uni<Void> createDefaults(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise) {
+        return Uni.createFrom().voidItem();
+    }
 
-	@Override
-	public int totalTasks()
-	{
-		return 0;
-	}
+    @Override
+    public int totalTasks() {
+        return 0;
+    }
 
-	@Override
-	public String getSystemName()
-	{
-		return MailSystemName;
-	}
+    @Override
+    public String getSystemName() {
+        return MailSystemName;
+    }
 
-	@Override
-	public String getSystemDescription()
-	{
-		return "The system for sending, receiving and warehousing emails";
-	}
+    @Override
+    public String getSystemDescription() {
+        return "The system for sending, receiving and warehousing emails";
+    }
 }
-

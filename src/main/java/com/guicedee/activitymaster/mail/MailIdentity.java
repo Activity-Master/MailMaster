@@ -9,10 +9,19 @@ public record MailIdentity(UUID partyId, UUID enterpriseId, UUID identityToken, 
     public MailIdentity(UUID partyId, UUID enterpriseId, UUID identityToken) {
         this(partyId, enterpriseId, identityToken, partyId);
     }
+
     public MailIdentity {
-        Objects.requireNonNull(partyId); Objects.requireNonNull(enterpriseId);
-        Objects.requireNonNull(identityToken); Objects.requireNonNull(installationPartyId);
+        Objects.requireNonNull(partyId);
+        Objects.requireNonNull(enterpriseId);
+        Objects.requireNonNull(identityToken);
+        Objects.requireNonNull(installationPartyId);
     }
-    public UUID[] tokens() { return new UUID[]{identityToken}; }
-    public PluginModels.Identity user() { return new PluginModels.Identity(partyId, enterpriseId, identityToken); }
+
+    public UUID[] tokens() {
+        return new UUID[] {identityToken};
+    }
+
+    public PluginModels.Identity user() {
+        return new PluginModels.Identity(partyId, enterpriseId, identityToken);
+    }
 }
