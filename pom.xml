@@ -21,7 +21,7 @@
 
         <!-- Reactive SMTP transport: the Vert.x mail client (via the Guiced wrapper) -->
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>mail-client</artifactId>
             <version>${guiced.version}</version>
         </dependency>
